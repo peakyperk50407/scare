@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lafufu Shop – Lafolo dockor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="ritual.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">🐰</div>
+        <div class="titles">
+          <h1>Lafufu Shop</h1>
+          <p class="tagline">Lafolo dockor och samlarobjekt</p>
+        </div>
+      </div>
+      <nav class="actions">
+        <button id="loginBtn" class="btn ghost">Logga in</button>
+        <button id="cartBtn" class="btn primary">
+          Varukorg
+          <span id="cartCount" class="badge">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Upptäck Lafolo‑dockor</h2>
+        <p>Samla på figurer och mjukisar med svenska priser.</p>
+        <div class="row" style="margin-top: 12px;">
+          <a href="#products" class="btn primary">Handla nu</a>
+          <button id="loginBtn" class="btn ghost">?</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div id="products" class="product-grid" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2025 Lafufu Shop – Demo. Bilder är exempel.</p>
+    </footer>
+
+    <!-- Login Modal (password-only) -->
+    <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="modal-card">
+        <h3 id="loginTitle">Endast lösenord</h3>
+        <p class="muted">Ange lösenord för att logga in.</p>
+        <input id="passwordInput" type="password" placeholder="Lösenord" class="input" />
+        <div class="row">
+          <button id="confirmLogin" class="btn primary">Logga in</button>
+          <button id="cancelLogin" class="btn ghost">Avbryt</button>
+        </div>
+        <p id="loginStatus" class="status"></p>
+      </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cartDrawer" class="drawer hidden" aria-hidden="true">
+      <div class="drawer-card">
+        <div class="drawer-header">
+          <h3>Din varukorg</h3>
+          <button id="closeCart" class="icon-btn" aria-label="Stäng varukorg">✕</button>
+        </div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="drawer-footer">
+          <div class="totals">
+            <span>Totalt:</span>
+            <strong id="cartTotal">0 kr</strong>
+          </div>
+          <button class="btn success" id="checkoutBtn">Till kassan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ritual Overlay (appears on any click) -->
+    <div id="ritualOverlay" class="ritual-overlay hidden" aria-hidden="true">
+      <div class="scene">
+        <div class="noise" aria-hidden="true"></div>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="sigil" aria-hidden="true"></div>
+        <div class="glyphs" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="whisper">Skriv lösenordet för inträde</div>
+      </div>
+      <div class="jumpscare" aria-hidden="true">
+        <img class="scare-img" src="./3.png" alt="" />
+      </div>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ritualTitle">
+        <div class="modal-card">
+          <h2 id="ritualTitle" class="title">Inträde</h2>
+          <div class="input-wrap hint" data-hint="(3 bokstäver + 3 siffror)">
+            <input id="ritualPassword" type="password" class="input" placeholder="Lösenord" aria-label="Lösenord" />
+          </div>
+          <button id="enterRitual" class="btn primary">Bekräfta</button>
+          <p id="status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="ritual.js"></script>
+  </body>
+  </html>

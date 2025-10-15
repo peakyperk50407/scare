@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ritual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="ritual.css" />
+  </head>
+  <body data-page="ritual">
+    <div class="scene">
+      <div class="noise" aria-hidden="true"></div>
+      <div class="halo" aria-hidden="true"></div>
+      <div class="sigil" aria-hidden="true"></div>
+
+      <!-- Password Pop-up -->
+      <div id="passwordModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ritualTitle">
+        <div class="modal-card">
+          <h2 id="ritualTitle" class="title">Inträde</h2>
+          <div class="input-wrap hint" data-hint="(3 bokstäver & 3 siffror)">
+            <input id="ritualPassword" type="password" class="input" placeholder="Lösenord" aria-label="Lösenord" />
+          </div>
+          <button id="enterRitual" class="btn primary">Bekräfta</button>
+          <p id="status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="ritual.js"></script>
+  </body>
+  </html>

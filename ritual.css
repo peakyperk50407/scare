@@ -1,0 +1,183 @@
+:root {
+  --bg: #0a0a0a;
+  --ink: #e9e2e2;
+  --muted: #b59b9b;
+  --accent: #c2272d; /* blood red */
+  --accent-ghost: rgba(194, 39, 45, 0.22);
+  --success: #43a047;
+  --danger: #ef476f;
+}
+
+.ritual-overlay { position: fixed; inset: 0; pointer-events: auto; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+.ritual-overlay.hidden { display: none; }
+.ritual-overlay { cursor: crosshair; }
+.ritual-overlay * { box-sizing: border-box; }
+
+/* Scene layers */
+.ritual-overlay .scene { position: absolute; inset: 0; }
+.ritual-overlay .noise {
+  position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: 0.18; pointer-events: none;
+  background:
+    radial-gradient(1500px 700px at 10% -10%, rgba(194,39,45,0.08), transparent 60%),
+    radial-gradient(1000px 500px at 90% 110%, rgba(194,39,45,0.06), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 2px, transparent 3px, transparent 6px);
+  animation: flicker 8s infinite linear;
+}
+.ritual-overlay .halo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(600px 600px at 50% 50%, var(--accent-ghost), transparent 70%);
+  filter: blur(40px);
+}
+.ritual-overlay .sigil {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+}
+.ritual-overlay .sigil::before,
+.ritual-overlay .sigil::after {
+  content: ""; width: 38vmin; height: 38vmin; border-radius: 50%;
+  border: 2px solid var(--accent); box-shadow: 0 0 24px var(--accent-ghost), inset 0 0 24px var(--accent-ghost);
+}
+.ritual-overlay .sigil::after {
+  width: 22vmin; height: 22vmin; border-color: rgba(194,39,45,0.6);
+  transform: rotate(12deg);
+}
+
+.ritual-overlay .whisper {
+  position: absolute; bottom: 4vh; width: 100%; text-align: center;
+  color: var(--muted); letter-spacing: 0.08em; font-size: 14px;
+}
+
+/* Modal */
+.ritual-overlay .modal { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); }
+.ritual-overlay .modal-card {
+  width: 92%; max-width: 440px; padding: 22px; border-radius: 18px;
+  background: rgba(20, 18, 18, 0.7); border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 22px 52px rgba(194,39,45,0.25);
+  display: grid; gap: 12px; text-align: center;
+}
+.ritual-overlay .title { margin: 0 0 6px; font-family: UnifrakturMaguntia, serif; font-size: 28px; letter-spacing: 0.06em; color: var(--accent); }
+.ritual-overlay .input {
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+  background: #0e0d0d; color: var(--ink);
+}
+.ritual-overlay .status { min-height: 18px; font-weight: 600; }
+.ritual-overlay .btn { appearance: none; border: none; border-radius: 12px; padding: 10px 14px; font-weight: 600; cursor: pointer; }
+.ritual-overlay .btn.primary { background: var(--accent); color: #fff; }
+.ritual-overlay .btn.primary:hover { filter: brightness(1.1); }
+
+/* Hover hint */
+.ritual-overlay .input-wrap { position: relative; }
+.ritual-overlay .input-wrap.hint::after {
+  content: attr(data-hint);
+  position: absolute; top: -32px; right: 0;
+  background: rgba(255,255,255,0.06); color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.12); padding: 6px 8px; border-radius: 8px;
+  opacity: 0; transform: translateY(4px); pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.ritual-overlay .input-wrap.hint:hover::after { opacity: 1; transform: translateY(0); }
+
+/* Effects */
+@keyframes flicker {
+  0% { opacity: 0.18; }
+  50% { opacity: 0.26; }
+  100% { opacity: 0.18; }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.ritual-overlay .shake { animation: shake 260ms ease; }
+
+/* Granted state glow */
+.ritual-overlay.granted .halo { background: radial-gradient(600px 600px at 50% 50%, rgba(67,160,71,0.25), transparent 70%); }
+
+/* Intensifiers and extra layers */
+.ritual-overlay.intense .sigil { animation: spin 24s linear infinite; }
+.ritual-overlay.intense .halo { filter: blur(30px) saturate(1.25); }
+
+.ritual-overlay .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(1200px 800px at 50% 50%, transparent 40%, rgba(0,0,0,0.65) 90%); mix-blend-mode: multiply; }
+
+.ritual-overlay .glyphs { position: absolute; inset: 0; pointer-events: none; }
+.ritual-overlay .glyphs .glyph {
+  position: absolute; font-family: UnifrakturMaguntia, serif; color: var(--accent);
+  text-shadow: 0 0 6px rgba(194,39,45,0.4), 0 0 18px rgba(194,39,45,0.25);
+  opacity: 0.25; transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+  font-size: clamp(16px, 4vw, 52px);
+  animation: drift var(--dur, 16s) ease-in-out infinite alternate, flicker2 var(--flick, 6s) linear infinite;
+}
+
+.ritual-overlay.glitch .scene { animation: jitter 420ms ease; }
+.ritual-overlay .shock { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(1800px 900px at 50% 50%, rgba(255,255,255,0.12), rgba(194,39,45,0.26) 40%, transparent 70%); opacity: 0; }
+.ritual-overlay .shock.run { animation: shock 420ms ease; }
+
+@keyframes drift {
+  0% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)); opacity: 0.2; }
+  50% { transform: translate(calc(-50% + 1.5vmin), calc(-50% - 1vmin)) rotate(calc(var(--rot, 0deg) + 6deg)); opacity: 0.35; }
+  100% { transform: translate(calc(-50% - 1vmin), calc(-50% + 1vmin)) rotate(calc(var(--rot, 0deg) - 6deg)); opacity: 0.25; }
+}
+@keyframes flicker2 {
+  0%, 100% { filter: none; }
+  33% { filter: drop-shadow(0 0 6px rgba(194,39,45,0.4)); }
+  66% { filter: drop-shadow(0 0 18px rgba(194,39,45,0.3)); }
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes jitter {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(2px,-2px); }
+  50% { transform: translate(-2px,1px); }
+  75% { transform: translate(2px,2px); }
+  100% { transform: translate(0,0); }
+}
+@keyframes shock {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Jumpscare layer */
+.ritual-overlay .jumpscare {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.06) 0%, rgba(255,0,0,0.12) 20%, rgba(0,0,0,0.9) 60%, rgba(0,0,0,1) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9; /* above scene, below modal */
+}
+
+.ritual-overlay .jumpscare .scare-img {
+  width: 80vmin;
+  max-width: 92%;
+  filter: contrast(1.35) saturate(1.6) hue-rotate(330deg) brightness(1.1);
+  transform: scale(0.4) translateZ(0);
+  will-change: transform, filter;
+}
+
+.ritual-overlay .jumpscare.run {
+  animation: scareFade 800ms ease-out;
+}
+
+.ritual-overlay .jumpscare.run .scare-img {
+  animation: scareZoom 700ms cubic-bezier(0.12, 0.9, 0.23, 1);
+}
+
+@keyframes scareFade {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes scareZoom {
+  0% { transform: scale(0.4); filter: contrast(1.6) saturate(1.8) brightness(1.3) blur(6px); }
+  30% { transform: scale(1.2); filter: contrast(2) saturate(2.2) brightness(1.4) blur(3px); }
+  55% { transform: scale(1.9); filter: contrast(2.6) saturate(2.6) brightness(1.5) blur(0px); }
+  100% { transform: scale(1.0); filter: contrast(1.4) saturate(1.6) brightness(1.2) blur(0px); }
+}
